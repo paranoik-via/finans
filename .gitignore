@@ -17,6 +17,8 @@ app/build/
 # Рабочие скриншоты и присланные файлы — локально, вне публичного репозитория
 /_screens/
 /_inbox/
+# Архив прошлых APK (локально)
+/_apk_archive/
 # Release-подпись: ключ хранить вечно, пароли не в git
 /keystore/
 /keystore.properties

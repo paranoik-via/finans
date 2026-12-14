@@ -89,7 +89,7 @@ Kotlin 2.0.21, AGP 8.8.2, Compose BOM 2024.06.00, Room 2.6.1, minSdk 26, compile
   GitHub Pages — paranoik-via.github.io, публичный repo-сайт без кода приложения);
   `tools/MakeStoreIcon.java` — генератор иконки (`java tools/MakeStoreIcon.java
   store/icon-512.png 512`).
-  Иконка приложения — адаптивная: фон #0E9F6E, монета ₽ (вектор
+  Иконка приложения — адаптивная: фон #2E7D32, знак ₽ (вектор
   `ic_launcher_foreground.xml`, monochrome-слой для Android 13+).
 - Эмулятор AVD `Pixel_3a_API_33_x86_64`; adb — `C:/Users/ivan/AppData/Local/Android/Sdk/platform-tools/adb.exe`.
 - В Git Bash для adb-путей вида `/data/...` нужен `MSYS_NO_PATHCONV=1`.

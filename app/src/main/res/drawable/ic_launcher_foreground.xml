@@ -1,35 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Монета с ₽ на изумрудном фоне; безопасная зона адаптивной иконки — центральный круг r33 -->
+<!-- Знак рубля на зелёном фоне иконки запуска -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- ободок монеты -->
     <path
-        android:fillColor="#EBA83C"
-        android:pathData="M32,54 a22,22 0 1,0 44,0 a22,22 0 1,0 -44,0 Z" />
-    <!-- лицо монеты -->
-    <path
-        android:fillColor="#FFC53D"
-        android:pathData="M34,54 a20,20 0 1,0 40,0 a20,20 0 1,0 -40,0 Z" />
-    <!-- глиф ₽: ножка -->
-    <path
-        android:pathData="M50.5,38.5 L50.5,67.5"
+        android:pathData="M42,30 v48 M42,30 h16 a14,14 0 0 1 0,28 h-16 M32,62 h32 M32,76 h28"
         android:strokeColor="#FFFFFF"
-        android:strokeWidth="4.2"
-        android:strokeLineCap="round" />
-    <!-- глиф ₽: голова -->
-    <path
-        android:pathData="M50.5,38.5 L60,38.5 A9.5,9.5 0 0 1 60,57.5 L50.5,57.5"
-        android:strokeColor="#FFFFFF"
-        android:strokeWidth="4.2"
+        android:strokeWidth="9"
         android:strokeLineCap="round"
-        android:strokeLineJoin="round" />
-    <!-- глиф ₽: перекладина -->
-    <path
-        android:pathData="M44,62.5 L61,62.5"
-        android:strokeColor="#FFFFFF"
-        android:strokeWidth="4.2"
-        android:strokeLineCap="round" />
+        android:fillColor="#00000000" />
 </vector>

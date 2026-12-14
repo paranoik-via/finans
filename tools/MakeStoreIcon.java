@@ -2,6 +2,7 @@ import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
+import java.awt.geom.Arc2D;
 import java.awt.geom.Line2D;
 import java.awt.geom.Path2D;
 import java.awt.image.BufferedImage;
@@ -10,7 +11,7 @@ import javax.imageio.ImageIO;
 
 /**
  * Витринная иконка для карточки приложения (RuStore/Google Play).
- * Повторяет мотив адаптивной иконки: монета с ₽ на изумрудном фоне,
+ * Повторяет адаптивную иконку: белый знак рубля на тёмно-зелёном фоне,
  * фон без прозрачности (требование стора).
  *
  * Запуск: java tools/MakeStoreIcon.java store/icon-512.png 512
@@ -22,41 +23,29 @@ public class MakeStoreIcon {
         Graphics2D g = img.createGraphics();
         try {
             g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-            g.setColor(new Color(0x0E, 0x9F, 0x6E)); // изумрудный фон
+            g.setColor(new Color(0x2E, 0x7D, 0x32)); // тёмно-зелёный фон
             g.fillRect(0, 0, size, size);
 
-            double c = size / 2.0;       // центр
-            double coinR = size * 0.30;  // монета ~60% ширины
-            g.setColor(new Color(0xEB, 0xA8, 0x3C)); // ободок
-            fillCircle(g, c, c, coinR);
-            g.setColor(new Color(0xFF, 0xC5, 0x3D)); // лицо монеты
-            fillCircle(g, c, c, coinR * (20.0 / 22.0));
+            // Глиф ₽ штрихами; координаты как в векторе лаунчера (viewport 108)
+            double s = size / 108.0;
+            g.scale(s, s);
+            g.translate(2, 0); // центр глифа по x (52) -> центр холста (54)
 
-            // Глиф ₽ штрихами; единицы как в векторе лаунчера (центр монеты = 0,0, монета r22)
-            double u = coinR / 22.0;
-            g.translate(c, c);
-            g.scale(u, u);
             g.setColor(Color.WHITE);
-            g.setStroke(new BasicStroke(4.2f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-            g.draw(new Line2D.Double(-3.5, -15.5, -3.5, 13.5)); // ножка
-            Path2D bowl = new Path2D.Double();                 // голова
-            bowl.moveTo(-3.5, -15.5);
-            bowl.lineTo(6, -15.5);
-            double k = 9.5 * 0.5523; // четверть дуги r9.5
-            bowl.curveTo(6 + k, -15.5, 15.5, -6 - k, 15.5, -6);
-            bowl.curveTo(15.5, -6 + k, 6 + k, 3.5, 6, 3.5);
-            bowl.lineTo(-3.5, 3.5);
+            g.setStroke(new BasicStroke(9f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+            g.draw(new Line2D.Double(42, 30, 42, 78)); // ножка
+            Path2D bowl = new Path2D.Double();         // голова
+            bowl.moveTo(42, 30);
+            bowl.lineTo(58, 30);
+            bowl.append(new Arc2D.Double(44, 30, 28, 28, 90, -180, Arc2D.OPEN), true);
+            bowl.lineTo(42, 58);
             g.draw(bowl);
-            g.draw(new Line2D.Double(-10, 8.5, 7, 8.5));         // перекладина
+            g.draw(new Line2D.Double(32, 62, 64, 62));  // перекладина 1
+            g.draw(new Line2D.Double(32, 76, 60, 76));  // перекладина 2
         } finally {
             g.dispose();
         }
         ImageIO.write(img, "png", new File(args[0]));
         System.out.println("OK: " + args[0] + " " + size + "x" + size);
-    }
-
-    private static void fillCircle(Graphics2D g, double cx, double cy, double r) {
-        g.fillOval((int) Math.round(cx - r), (int) Math.round(cy - r),
-                (int) Math.round(2 * r), (int) Math.round(2 * r));
     }
 }

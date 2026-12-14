@@ -210,7 +210,7 @@ fun SettingsScreen(
             HorizontalDivider()
             SettingRow(
                 title = "О приложении",
-                subtitle = "Учёт расходов, версия 1.0"
+                subtitle = "Учёт расходов, версия 1.0.1"
             )
             HorizontalDivider()
             val context = LocalContext.current
