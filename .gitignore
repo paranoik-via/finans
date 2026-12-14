@@ -1,0 +1,23 @@
+*.iml
+.gradle/
+/local.properties
+.idea/
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+app/build/
+.kotlin/
+.zcode/
+/finans.apk
+# Сервер приёма файлов с телефона и папка принятых файлов
+/upload_server.py
+/_incoming/
+# Рабочие скриншоты и присланные файлы — локально, вне публичного репозитория
+/_screens/
+/_inbox/
+# Release-подпись: ключ хранить вечно, пароли не в git
+/keystore/
+/keystore.properties
+/finans-release.apk
